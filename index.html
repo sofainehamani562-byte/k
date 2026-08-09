@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فوج الإحسان الرويبة - الكشافة الإسلامية الجزائرية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============================================================
+               إعدادات عامة
+               ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c2bd9;
+            --primary-light: #8b5cf6;
+            --primary-dark: #4c1d95;
+            --secondary: #c0c0c0;
+            --secondary-light: #e8e8e8;
+            --secondary-dark: #9ca3af;
+            --accent: #a78bfa;
+            --light: #f5f3ff;
+            --dark: #1a1a2e;
+            --shadow: 0 4px 20px rgba(108, 43, 217, 0.25);
+            --radius: 14px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient: linear-gradient(135deg, #6c2bd9, #4c1d95);
+            --gradient-light: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================================
+               الهيدر
+               ============================================================ */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ---- الشعار ---- */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-container::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(192, 192, 192, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* ---- صورة الشعار ---- */
+        .logo-image {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.3);
+            transition: var(--transition);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-image:hover {
+            transform: rotate(10deg) scale(1.08);
+            box-shadow: 0 0 40px rgba(192, 192, 192, 0.6);
+            border-color: white;
+        }
+
+        .logo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* اسم الفوج بجانب الشعار */
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text .fouj-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .logo-text .fouj-name span {
+            color: var(--secondary);
+        }
+
+        .logo-text .fouj-sub {
+            font-size: 0.7rem;
+            color: var(--secondary);
+            opacity: 0.85;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        /* ---- قائمة التنقل ---- */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 2px solid transparent;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            border-color: var(--secondary);
+            box-shadow: 0 0 25px rgba(192, 192, 192, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================================
+               القسم البطل (Hero)
+               ============================================================ */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '✦';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            font-size: 600px;
+            opacity: 0.04;
+            color: var(--secondary);
+            transform: rotate(15deg);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 500px;
+            height: 500px;
+            background: var(--secondary);
+            opacity: 0.04;
+            border-radius: 50%;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero h2 span {
+            color: var(--secondary);
+            text-shadow: 0 0 40px rgba(192, 192, 192, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            padding: 14px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(192, 192, 192, 0.5);
+            background: #d4d4d4;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            border-color: var(--secondary);
+        }
+
+        /* ============================================================
+               الأقسام العامة
+               ============================================================ */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-light);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--secondary-dark);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        /* ============================================================
+               الأخبار
+               ============================================================ */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(108, 43, 217, 0.25);
+            border-color: var(--accent);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-card .content {
+            padding: 25px;
+        }
+
+        .news-card .date {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .news-card h3 {
+            margin: 10px 0;
+            color: var(--primary-dark);
+        }
+
+        .news-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .news-card .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .news-card .read-more:hover {
+            color: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        /* ============================================================
+               الجدول الأسبوعي
+               ============================================================ */
+        .schedule-section {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+        }
+
+        .schedule-table {
+            width: 100%;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        .schedule-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 20px;
+            text-align: right;
+            font-size: 1.05rem;
+        }
+
+        .schedule-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #f0edff;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tr:hover td {
+            background: #f5f3ff;
+        }
+
+        .schedule-table .day {
+            font-weight: 700;
+            color: var(--primary);
+            width: 20%;
+        }
+
+        .schedule-table .time {
+            color: var(--primary-light);
+            font-weight: 600;
+            width: 25%;
+        }
+
+        .schedule-table .activity {
+            width: 40%;
+        }
+
+        .schedule-table .badge {
+            background: var(--gradient-light);
+            color: white;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .schedule-note {
+            padding: 15px;
+            font-size: 0.9rem;
+            color: var(--secondary-dark);
+            text-align: center;
+        }
+
+        /* ============================================================
+               معرض الصور
+               ============================================================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(108, 43, 217, 0.3);
+            border-color: var(--secondary);
+        }
+
+        /* ============================================================
+               القسم الخاص (الأعضاء)
+               ============================================================ */
+        .members-section {
+            background: var(--gradient);
+            color: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--secondary);
+        }
+
+        .members-section::before {
+            content: '✦';
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            font-size: 180px;
+            opacity: 0.06;
+            color: var(--secondary);
+        }
+
+        .members-section h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .members-section p {
+            opacity: 0.85;
+            margin-bottom: 25px;
+        }
+
+        .members-section .password-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .members-section .password-form input {
+            padding: 14px 25px;
+            border: 2px solid var(--secondary);
+            border-radius: 30px;
+            flex: 1;
+            min-width: 220px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .members-section .password-form input:focus {
+            border-color: white;
+            box-shadow: 0 0 30px rgba(192, 192, 192, 0.3);
+        }
+
+        .members-section .password-form .btn {
+            background: var(--secondary);
+            color: var(--primary-dark);
+        }
+
+        .members-section .password-form .btn:hover {
+            background: white;
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px dashed rgba(192, 192, 192, 0.3);
+        }
+
+        .hidden-content.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .member-grid .info-card {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 25px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            transition: var(--transition);
+        }
+
+        .member-grid .info-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .member-grid .info-card h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .member-grid .info-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+
+        /* ============================================================
+               اتصل بنا
+               ============================================================ */
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            font-weight: 600;
+        }
+
+        .contact-item p small {
+            font-weight: 400;
+            color: var(--secondary-dark);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-buttons .btn {
+            padding: 10px 30px;
+            font-size: 0.95rem;
+        }
+
+        .social-buttons .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .social-buttons .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ============================================================
+               الفوتر
+               ============================================================ */
+        footer {
+            background: var(--dark);
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 3px solid var(--secondary);
+        }
+
+        footer .footer-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        footer .footer-logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            object-fit: cover;
+        }
+
+        footer .footer-logo span {
+            font-weight: 700;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        footer .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        footer .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        footer .social a {
+            color: white;
+            background: #2a2a4a;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            border: 1px solid transparent;
+        }
+
+        footer .social a:hover {
+            background: var(--gradient);
+            color: var(--secondary);
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+            box-shadow: 0 0 30px rgba(192, 192, 192, 0.15);
+        }
+
+        footer .copyright {
+            font-size: 0.85rem;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        /* ============================================================
+               استجابة للجوال
+               ============================================================ */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 8px;
+            }
+
+            nav ul li a {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .logo-image {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo-text .fouj-name {
+                font-size: 1.2rem;
+            }
+
+            .logo-text .fouj-sub {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .members-section {
+                padding: 30px 20px;
+            }
+
+            .schedule-table {
+                overflow-x: auto;
+            }
+
+            .schedule-table table {
+                font-size: 0.85rem;
+                min-width: 560px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+
+            .contact-grid {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+
+            .logo-image {
+                width: 42px;
+                height: 42px;
+            }
+
+            .logo-text .fouj-name {
+                font-size: 1rem;
+            }
+
+            .logo-text .fouj-sub {
+                font-size: 0.55rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .member-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .members-section .password-form input {
+                min-width: 150px;
+                padding: 12px 18px;
+            }
+        }
+
+        .wrong-pass {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            display: none;
+            width: 100%;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    الهيدر
+    ============================================================ -->
+    <header>
+        <div class="container">
+            <!-- الشعار -->
+            <div class="logo-container">
+                <div class="logo-image">
+                    <img src="25425 (1).jpg" alt="شعار فوج الإحسان الرويبة">
+                </div>
+                <div class="logo-text">
+                    <div class="fouj-name">فوج <span>الإحسان</span></div>
+                    <div class="fouj-sub">✦ الرويبة ✦</div>
+                </div>
+            </div>
+
+            <!-- قائمة التنقل -->
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#news">الأخبار</a></li>
+                    <li><a href="#schedule">الجدول</a></li>
+                    <li><a href="#gallery">المعرض</a></li>
+                    <li><a href="#members">الأعضاء</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    القسم البطل
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>مرحباً بكم في فوج <span>الإحسان</span></h2>
+            <p>نحن فوج كشفي يخدم المجتمع في الرويبة، نربي الأجيال على القيم النبيلة، ونبني شخصية قوية من خلال المخيمات والأنشطة الهادفة.</p>
+            <a href="#members" class="btn">انضم إلينا</a>
+            <a href="#news" class="btn btn-outline" style="margin-right:15px;">آخر الأخبار</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    الأخبار
+    ============================================================ -->
+    <section id="news">
+        <div class="container">
+            <h2 class="section-title">📰 آخر الأخبار</h2>
+            <p class="section-subtitle">تابعوا أحدث نشاطات وفعاليات الفوج</p>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="unnamed.jpg" alt="مخيم صيفي">
+                    <div class="content">
+                        <span class="date">📅 2026جوان </span>
+                        <h3>انطلاق المخيم الصيفي الثامن  2026</h3>
+                        <p>انطلق المخيم الصيفي الثامن لفوج الإحسان تحت شعار "متعة...سياحة...مغامرة" </p>
+                        <a href="#" class="read-more">اقرأ المزيد ←</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="unnamed (1).jpg" alt="رحلات">
+                    <div class="content">
+                        <span class="date">📅 2026 ماي</span>
+                        <h3>رحلة الى غابة ىالقادوس هراوة</h3>
+                        <p>نظم الفوج رحلة لغابة القادوس تحت شعار نبض الطبيعة</p>
+                        <a href="#" class="read-more">اقرأ المزيد ←</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="unnamed (3).jpg" alt="تكريم المتميزين">
+                    <div class="content">
+                        <span class="date">📅 16 جوان</span>
+                        <h3>تكريم الكشافين المتميزين</h3>
+                        <p>في حفل بهيج، كرّم قائد الفوج الكشافين المتميزين في شهادة التعليم المتوسط، تقديراً لجهودهم </p>
+                        <a href="#" class="read-more">اقرأ المزيد ←</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================   
+      الجدول بيانات الاعضاء
+    ============================================================ -->
+    <section class="schedule-section" id="schedule">
+        <div class="container">
+            <h2 class="section-title">📆 الجدول بيانات الاعضاء</h2>
+            
+
+            <div class="schedule-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>اللقب</th>
+                            <th>تاريخ الميلاد</th>
+                            <th>المكان الميلاد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="day">*</td>
+                            <td class="time">*</td>
+                            <td class="activity">*</td>
+                            <td><span class="badge">*</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day">*</td>
+                            <td class="time">*</td>
+                            <td class="activity">*</td>
+                            <td><span class="badge">*</span></td>
+                        </tr>
+                        <tr>
+                            <td class="day">*</td>
+                            <td class="time">*</td>
+                            <td class="activity">*</td>
+                            <td><span class="badge"></span>*</td>
+                        </tr>
+                        <tr>
+                            <td class="day">*</td>
+                            <td class="time">*</td>
+                            <td class="activity">*</td>
+                            <td><span class="badge"></span>*</td>
+                        </tr>
+                        <tr>
+                            <td class="day">*</td>
+                            <td class="time">*</td>
+                            <td class="activity">*</td>
+                            <td><span class="badge"></span>*</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="schedule-note">⚠️ * </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    معرض الصور
+    ============================================================ -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">📸 معرض الصور</h2>
+            <p class="section-subtitle">لحظات من مخيمات وأنشطة فوج الإحسان</p>
+
+            <div class="gallery-grid">
+                <img src="يوسعاد.jpg" alt="لقاء الشباب ببوسعاد">
+                <img src="زهرات.jpg" alt="مشاركة الزهرات في المخيم الولائي">
+                <img src="تلمستن.jpg" alt="تهنئة فوج الفلاح بتلمسان بذكرى التاسيس">
+                <img src="رمضان.jpg" alt="مشاركة في مائدة عابر السبيل">
+                <img src="معسكر.jpg" alt="المعسكر التدريبي الثالث">
+                <img src="4c8b1a2d-80ff-4181-8462-2c25fdf4399a.jpg" alt="المعرض الكشفي ليوم الوطني لكشافة الاسلامية الجزائرية">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    القسم الخاص بالأعضاء
+    ============================================================ -->
+    <section class="container" id="members">
+        <div class="members-section">
+            <h2>🔒 منطقة الأعضاء</h2>
+            <p>هذه المنطقة مخصصة لأعضاء فوج الإحسان فقط. تحتوي على جدول تفصيلي، صور حصرية، وإعلانات خاصة.</p>
+
+            <div class="password-form" id="passwordForm">
+                <input type="password" id="memberPassword" placeholder="أدخل كلمة المرور الخاصة بالأعضاء...">
+                <button class="btn" onclick="checkPassword()">دخول</button>
+                <span class="wrong-pass" id="wrongPass">⚠️ كلمة المرور غير صحيحة، حاول مجدداً.</span>
+            </div>
+<script>
+function checkPassword() {
+    const password = document.getElementById("memberPassword").value;
+    const wrongPass = document.getElementById("wrongPass");
+    const hiddenContent = document.getElementById("hiddenContent");
+
+    if (password === "1234") {
+        hiddenContent.style.display = "block";
+        wrongPass.style.display = "none";
+    } else {
+        wrongPass.style.display = "inline";
+        hiddenContent.style.display = "none";
+    }
+}
+</script>
+            <div class="hidden-content" id="hiddenContent">
+                <h3 style="color:var(--secondary);">📋 محتوى الأعضاء</h3>
+
+                <div class="member-grid">
+                    <div class="info-card">
+                        <h4>📅 جدول تفصيلي</h4>
+                        <p>الجدول الكامل مع الأنشطة الإضافية والتغييرات اللحظية متاح هنا.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📸 صور حصرية</h4>
+                        <p>صور عالية الجودة من المخيمات والرحلات، بالإضافة إلى صور جماعية.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📢 إعلانات خاصة</h4>
+                        <p>إعلانات مهمة للأعضاء فقط، مثل تغييرات المواعيد والاستعدادات.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📂 ملفات تحميل</h4>
+                        <p>نماذج، تصاريح، ومواد تدريبية يمكن للأعضاء تحميلها.</p>
+                    </div>
+                </div>
+
+                <p style="margin-top:25px; opacity:0.7; font-size:0.9rem;">
+                    🔐 هذه المعلومات خاصة بأعضاء الفوج فقط، يُمنع مشاركتها خارج النطاق الرسمي.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    اتصل بنا
+    ============================================================ -->
+    <section id="contact">
+        <div class="container" style="text-align:center;">
+            <h2 class="section-title">📞 اتصل بنا</h2>
+            <p class="section-subtitle">نرحب باستفساراتكم ومشاركاتكم</p>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p><strong>الهاتف:</strong><br><small>0551282465</small></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p><strong>البريد:</strong><br><small>contact.elihssen.scout@gmail.com</small></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p><strong>العنوان:</strong><br><small>الرويبة، الجزائر العاصمة</small></p>
+                </div>
+            </div>
+
+            <div class="social-buttons">
+                <a href="https://www.facebook.com/share/19GoVxtZ9H/" class="btn btn-outline">
+                    <i class="https://www.facebook.com/share/19GoVxtZ9H/"></i> فيسبوك
+                </a>
+                <a href="https://www.instagram.com/elihssan.rouiba.sma?igsh=MXZ5YnR5MjduZjM3aQ==" class="btn btn-outline">
+                    <i class="https://www.instagram.com/elihssan.rouiba.sma?igsh=MXZ5YnR5MjduZjM3aQ=="></i> إنستغرام
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    الفوتر
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="25425 (1).jpg" alt="شعار الفوج">
+                <span>فوج الإحسان الرويبة</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#news">الأخبار</a>
+                <a
